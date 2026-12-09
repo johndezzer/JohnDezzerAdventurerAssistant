@@ -1778,7 +1778,10 @@ local function HideReagentFrame(fr)
 	fr:SetPoint("BOTTOMRIGHT", UIParent, "TOPLEFT", -50, 50)
 	if fr.jdReagentBox then fr.jdReagentBox:Hide() end
 	local cb = ContainerFrameCombinedBags
-	if cb and fr:GetFrameStrata() ~= cb:GetFrameStrata() then fr:SetFrameStrata(cb:GetFrameStrata()) end
+	-- One strata up while the backpack is dragged (MakeMovable); a layout
+	-- during the drag must not put it back.
+	local want = cb and (cb.jdDragReagent and "HIGH" or cb:GetFrameStrata())
+	if want and fr:GetFrameStrata() ~= want then fr:SetFrameStrata(want) end
 	for _, b in ipairs(FrameButtons(fr)) do b.jdInBox = true end
 end
 
@@ -1823,11 +1826,53 @@ local function ShowAgain()
 	end
 end
 
+-- The reagent bag's buttons, shown in the Combined Backpack, still belong to
+-- the reagent bag's window, under ContainerFrameContainer: a top-level frame
+-- of its own. The backpack is top-level too, and the game raises it above
+-- other windows when it is clicked (drinking water from it) or opened, its
+-- background then drawn over the reagent bag's buttons: holes in Crafting
+-- (user, 2026-12-08). /fstack showed the buttons in place, shown, alpha 1,
+-- only not drawn. So the reagent bag's top-level frame is raised again after
+-- every layout and every click.
+local function RaiseReagent()
+	if not Absorbed() then return end
+	local rf = ReagentFrame()
+	if not rf then return end
+	local top = rf:GetParent()
+	if top and top.Raise then pcall(top.Raise, top) end
+	pcall(rf.Raise, rf)
+end
+
+-- At once, in the same frame as the game's raise, so the holes are never
+-- drawn (a frame later they blinked, user 2026-12-08); once more a frame
+-- later in case the game raised the backpack after us.
+local function KeepReagentUp()
+	if not (ContainerFrameCombinedBags and ContainerFrameCombinedBags:IsShown()) then return end
+	pcall(RaiseReagent)
+	C_Timer.After(0, RaiseReagent)
+end
+ns.bagKeepReagentUp = KeepReagentUp
+
+do
+	local rr = CreateFrame("Frame")
+	pcall(rr.RegisterEvent, rr, "GLOBAL_MOUSE_DOWN")
+	pcall(rr.RegisterEvent, rr, "GLOBAL_MOUSE_UP")
+	rr:SetScript("OnEvent", KeepReagentUp)
+	local cb = ContainerFrameCombinedBags
+	if cb then
+		-- The game's own Raise (opening, items updated) and a click on the
+		-- backpack itself.
+		if cb.Raise then hooksecurefunc(cb, "Raise", function() pcall(RaiseReagent) end) end
+		cb:HookScript("OnMouseDown", function() pcall(RaiseReagent) end)
+	end
+end
+
 local function SoonSpread()
 	if spreadPending then return end
 	spreadPending = true
 	C_Timer.After(0, function()
 		spreadPending = false
+		pcall(RaiseReagent)
 		local ok, err = pcall(SpreadRows)
 		if ok then ok, err = pcall(RefreshPrices) end
 		ShowAgain()
@@ -1913,9 +1958,36 @@ local function MakeMovable(fr)
 		-- screen to hide it (HideReagentFrame).
 		self:SetClampedToScreen(true)
 		if self:IsMovable() then pcall(self.StartMoving, self) end
+		-- While the backpack is dragged the game keeps it over the reagent
+		-- bag's buttons, raising them again did not help (user, 2026-12-09:
+		-- invisible while dragged): the reagent bag one strata up until the
+		-- drag ends.
+		if self == ContainerFrameCombinedBags and Absorbed() then
+			local rf = ReagentFrame()
+			if rf then
+				pcall(rf.SetFrameStrata, rf, "HIGH")
+				self.jdDragReagent = rf
+				-- Every frame of the drag: whatever the game or a layout does
+				-- meanwhile, the reagent bag stays up.
+				self.jdDragWatch = self.jdDragWatch or CreateFrame("Frame")
+				self.jdDragWatch:SetScript("OnUpdate", function()
+					local r = self.jdDragReagent
+					if not r then return end
+					if r:GetFrameStrata() ~= "HIGH" then pcall(r.SetFrameStrata, r, "HIGH") end
+					pcall(RaiseReagent)
+				end)
+			end
+		end
 	end)
 	fr:HookScript("OnDragStop", function(self)
 		self:StopMovingOrSizing()
+		local rf = self.jdDragReagent
+		if self.jdDragWatch then self.jdDragWatch:SetScript("OnUpdate", nil) end
+		if rf then
+			self.jdDragReagent = nil
+			pcall(rf.SetFrameStrata, rf, self:GetFrameStrata())
+		end
+		pcall(RaiseReagent)
 		self:SetClampedToScreen(false)
 		-- Ours to keep, not the game's layout cache.
 		if self.SetUserPlaced then pcall(self.SetUserPlaced, self, false) end
@@ -2140,6 +2212,13 @@ f:SetScript("OnEvent", function(_, event)
 			for _, fr in pairs(frames) do
 				for _, m in ipairs({ "UpdateItemLayout", "UpdateFrameSize", "Update" }) do
 					if fr and type(fr[m]) == "function" then hooksecurefunc(fr, m, SoonSpread) end
+				end
+				-- Items updated (water made or drunk): the reagent bag over the
+				-- backpack again at once, not a frame later.
+				for _, m in ipairs({ "UpdateItems", "Update" }) do
+					if fr and type(fr[m]) == "function" then
+						hooksecurefunc(fr, m, function() pcall(RaiseReagent) end)
+					end
 				end
 			end
 			-- Marking or unmarking an item in Scrap changes its sum and moves
