@@ -2,6 +2,11 @@
 
 # John Dezzer's Adventurer Assistant
 
+## Install these too
+
+- **[Questie](https://www.curseforge.com/wow/addons/questie/download)** and **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb/files/all?page=1&pageSize=20&gameVersionTypeId=88568&showAlphaFiles=hide)** (the top file, marked Forever): the quests, zones, map clicks and mob tooltips come from their data. Without them only the XP bar works.
+- **[Auctionator](https://www.curseforge.com/wow/addons/auctionator)**: the auction prices and the market moves.
+
 A levelling helper for **WoW Forever**. It shows how much XP your quests and kills are worth, which zones have quests for your level, and how much is left to do. Works on top of [Questie](https://www.curseforge.com/wow/addons/questie).
 
 - **XP bar** split into kill XP, ready quests, tracked quests and rested bonus.
@@ -17,7 +22,7 @@ A short tour opens on the first login. Every part can be switched off.
 ## Install
 
 1. Download **[JohnDezzerAdventurerAssistant.zip](https://github.com/johndezzer/JohnDezzerAdventurerAssistant/releases/latest/download/JohnDezzerAdventurerAssistant.zip)** and unpack it into `World of Warcraft\_forever_\Interface\AddOns`.
-2. Install **[Questie](https://www.curseforge.com/wow/addons/questie/download)** and **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb/files/all?page=1&pageSize=20&gameVersionTypeId=88568&showAlphaFiles=hide)** (the top file, marked Forever) the same way. Without them the XP bar still works; zones, map clicks and mob tooltips stay empty.
+2. Install the addons listed at the top the same way.
 
 On the first login a short tour shows every part. Run it again any time: Esc → Options → AddOns → John Dezzer's Adventurer Assistant → **Show intro again**.
 
@@ -167,18 +172,17 @@ Esc → Options → AddOns → John Dezzer's Adventurer Assistant:
 - A card for each part, with a picture of it in the game: click the card to turn it on or off. Hover it for what it does. The **Damage table** (you and your pet) is off by default.
 - **Show intro again**: this tour.
 
-## Requirements
+## Bugs
 
-- WoW Forever.
-- Questie and QuestieDB.
-- Addon errors are printed in chat, so nothing fails silently. Found a bug? [Open an issue](https://github.com/johndezzer/JohnDezzerAdventurerAssistant/issues).
+Addon errors are printed in chat, so nothing fails silently. Found a bug? [Open an issue](https://github.com/johndezzer/JohnDezzerAdventurerAssistant/issues).
+
+## License
+
+[MIT](LICENSE). Quest texts belong to Blizzard Entertainment.
 
 ## Thanks
 
 - The [Questie](https://github.com/Questie/Questie) team (Aero, Logon, Muehe, TheCrux (BreakBB), Drejjmit, Dyaxler, Cheeq, TechnoHunter, Yttrium and everyone else): quest, mob and XP data come from Questie at run time.
 - [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), code by Logonz: the quest database for Forever.
+- [Auctionator](https://www.curseforge.com/wow/addons/auctionator) by plusmouse and Borjamacare: the auction prices and the price history the market moves are made from.
 - Quest descriptions are Blizzard's own quest texts, collected with the help of the Spoken addon.
-
-## License
-
-[MIT](LICENSE). Quest texts belong to Blizzard Entertainment.
