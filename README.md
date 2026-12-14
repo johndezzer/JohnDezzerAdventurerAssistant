@@ -7,17 +7,77 @@
 - **[Questie](https://www.curseforge.com/wow/addons/questie/download)** and **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb/files/all?page=1&pageSize=20&gameVersionTypeId=88568&showAlphaFiles=hide)** (the top file, marked Forever): the quests, zones, map clicks and mob tooltips come from their data. Without them only the XP bar works.
 - **[Auctionator](https://www.curseforge.com/wow/addons/auctionator)**: the auction prices and the market moves.
 
-A levelling helper for **WoW Forever**. It shows how much XP your quests and kills are worth, which zones have quests for your level, and how much is left to do. Works on top of [Questie](https://www.curseforge.com/wow/addons/questie).
+## What it's for
 
-- **XP bar** split into kill XP, ready quests, tracked quests and rested bonus.
-- **Quests for you**: zones and dungeons with quests for your level, each zone's quest list, elite and dungeon quests marked, whole quest chains on hover.
-- **Quest pages** with objectives, description, rewards and a Wowhead link, straight from a map icon, even for quests you haven't taken.
-- **Quest tracker** with the XP of every quest and totals, unfinished quests first, elite and dungeon quests marked.
-- **Mob tooltips**: how many kills are done and left for your quests, and their XP.
-- **/way**: a map star and an arrow with the distance.
-- **Mail**: Ctrl + click a bag item into the letter, Max for every stack of it.
+A helper for levelling on **WoW Forever**. Questie shows you where quests are. It doesn't tell you which zone to go to at your level, what a quest is about before you walk there, how much XP is sitting in your log, or that the quest you just took leads to a dungeon. And between quests your bags fill up with things you can't price at a glance. Adventurer Assistant answers those questions on the screens you already use: the minimap, the world map, the XP bar, the quest tracker, tooltips, your bags and the auction house.
 
 A short tour opens on the first login. Every part can be switched off.
+
+## How it helps
+
+### Where to quest next
+
+**The problem:** you ding, your zone runs dry, and you don't know where to go. You fly somewhere and find you've already done most of it, or that the quests there are for a group.
+
+**How it's solved:** the scroll button by the minimap opens *Quests for you*: zones and dungeons with quests for your level, lowest first, with the level range, how many quests and how many are already in your log.
+
+- **A zone's quest list.** Hover a zone to peek at its quests, click it to open them beside the list.
+- **Elite and dungeon signs.** A skull marks a group quest; an eye marks a dungeon quest, or a chain that leads to one. You know you'll need a group before you start, not at the last step.
+- **Quest chains.** Hover a quest and its whole chain opens beside the list, step by step, with the ones you've done in green and the dungeon it leads to on top.
+- **Level range.** The cogwheel sets how far below and above your level the window looks. Questie's own level settings are left alone.
+- **Hide a zone.** Untick a zone you don't want to see and it moves down to Hidden zones.
+
+### What a quest is, before you take it
+
+**The problem:** a "!" on the map tells you a quest is there, not what it asks or what it pays.
+
+**How it's solved:** click a quest in the lists, or click a Questie icon on the world map or minimap, and its page opens with the objectives, what the giver says, the rewards and a Wowhead link already selected (Ctrl+C, then paste it in your browser). The quest log gets a Wowhead button next to the title too.
+
+### How much XP is waiting
+
+**The problem:** you can't tell how close your next level is once the quests in your log are handed in, or which of them are worth finishing.
+
+- **XP bar.** Drawn over the game's own: this level's XP, the part from kills, the quests ready to hand in, the tracked quests not done yet, and rested XP, each in its own colour. Hover it for XP by level, by zone and all time.
+- **Quest tracker.** Each quest's XP in a column of its own, with Ready and In progress totals at the bottom. Unfinished quests come first, lowest level on top; ready ones go below a green line, dimmed.
+- **Mob tooltips.** Hover a mob your quest needs: how many you've killed and how many are left, with the XP of each.
+
+### Getting to a spot
+
+**The problem:** a guide or a player in chat says "the cave is at 57, 55", and the game has no way to mark that.
+
+**How it's solved:** type `/way 57 55`. A star appears on the map and the minimap, and an arrow points you there with the distance. Right-click a star to remove it; `/way clear` removes them all.
+
+### What your things are worth
+
+**The problem:** the game only shows a vendor price, and only when you hover an item one at a time. Loot lands in whatever slot is free.
+
+- **A price under every slot.** What the stack sells for at a vendor (the auction price from Auctionator when a vendor won't buy it), and the total at the bottom of the bag, with what Scrap will sell.
+- **Sorted bags.** Gear, Use, Crafting, Recipes, Other, Quest, Scrap, the most valuable stack first. Sorting can be turned off and the prices stay.
+- **The bank from anywhere.** Bank and Guild bank tabs on the bag show what was there on your last visit; All shows bag, bank and guild bank together.
+
+### Selling on the auction house
+
+**The problem:** the game's Sell tab puts in a price from the cheapest auction, even when that's one player dumping far under everyone else, and for gear it mixes every suffix and item level together.
+
+**How it's solved:** in the game's own Sell tab, your exact item's auctions come first, and a panel beside the window shows how many are on sale, the lowest price and the median, with dumps in red. Min and Median buttons put in a price one copper under either. Every look is kept and drawn as a price history chart.
+
+### Which prices are moving
+
+**The problem:** an Auctionator scan is one day's snapshot. You can't see that ore has gone up 40% in a week while fewer people sell it.
+
+**How it's solved:** after a scan, one chat line says how many items rose and fell, and `/market` lists them. Items that moved get an arrow on their bag slot and a line in their tooltip, like "Demand rising: price +40%, supply -35% in 9 days".
+
+### Sending mail to an alt
+
+**The problem:** sending a stack of ore to an alt means dragging stacks into the letter one by one.
+
+**How it's solved:** with the mailbox open, **Ctrl-click** an item in your bags and it goes into the first free slot of the letter. **Max** adds every other stack of the items already attached, until the slots are full.
+
+### Your damage
+
+**The problem:** Forever doesn't let addons read the combat log, so the usual damage meters don't work.
+
+**How it's solved:** a small table of your damage and your pet's, each spell with its share, for the last fight and all time. It's off at first: turn it on in the options.
 
 ## Install
 
