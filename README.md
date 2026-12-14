@@ -51,7 +51,7 @@ A short tour opens on the first login. Every part can be switched off.
 
 **The problem:** the game only shows a vendor price, and only when you hover an item one at a time. Loot lands in whatever slot is free.
 
-- **A price under every slot.** What the stack sells for at a vendor (the auction price from Auctionator when a vendor won't buy it), and the total at the bottom of the bag, with what Scrap will sell.
+- **A price under every slot.** What the stack sells for at a vendor (the auction price from Auctionator when a vendor won't buy it), and the total at the bottom of the bag, with what [Scrap](https://www.curseforge.com/wow/addons/scrap) will sell.
 - **Sorted bags.** Gear, Use, Crafting, Recipes, Other, Quest, Scrap, the most valuable stack first. Sorting can be turned off and the prices stay.
 - **The bank from anywhere.** Bank and Guild bank tabs on the bag show what was there on your last visit; All shows bag, bank and guild bank together.
 
@@ -242,7 +242,7 @@ Addon errors are printed in chat, so nothing fails silently. Found a bug? [Open 
 
 ## Thanks
 
-- The [Questie](https://github.com/Questie/Questie) team (Aero, Logon, Muehe, TheCrux (BreakBB), Drejjmit, Dyaxler, Cheeq, TechnoHunter, Yttrium and everyone else): quest, mob and XP data come from Questie at run time.
+- The [Questie](https://www.curseforge.com/wow/addons/questie) team (Aero, Logon, Muehe, TheCrux (BreakBB), Drejjmit, Dyaxler, Cheeq, TechnoHunter, Yttrium and everyone else): quest, mob and XP data come from Questie at run time.
 - [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), code by Logonz: the quest database for Forever.
 - [Auctionator](https://www.curseforge.com/wow/addons/auctionator) by plusmouse and Borjamacare: the auction prices and the price history the market moves are made from.
 - Quest descriptions are Blizzard's own quest texts, collected with the help of the Spoken addon.
